@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="icon" type="image/png" href="img/Jgoado.png">
+  <title>HOWOME</title>
+</head>
+<body onload="carregarsite()">
+  <!--fundo do jogo-->
+  <div class="fundogame">
+    <!--tela do jogo-->
+    <h1 class="nome">HOWOME</h1>
+    <div class="game">
+      <!-- menu do jogo -->
+      <div id="menu">
+        <div class="boxtitulo">
+          <img src="img/Titulodojogo.png" alt="HOWOME" class="imgtitulo">
+        </div>
+        <button onclick="comecarjogo()" class="botaodecomecar"></button>
+        <h3 id="recorde"></h3>
+      </div>
+      <!--jogo-->
+      <div id="jogo" onclick="movimentaDoJogandor()">
+        <button onclick="regaregaosite()" class="botaodecasa"></button>
+        <p id="contador">000000000000</p>
+        <div class="iconrelogio"></div>
+        <div class="playjogo">
+          <div class="espinhodecima" id="espinho"></div>
+          <div class="espinhodecima clonecima" id="espinho"></div>
+
+          <div class="jogador" id="jogado"></div>
+
+          <div class="espinhodebaixo" id="espinho"></div>
+          <div class="espinhodebaixo clonebaixo" id="espinho"></div>
+        </div>
+        <p id="mensagem"></p>
+      </div>
+      <!--tela de apoiar projeto-->
+      <div id="telaApoiar" onclick="parasom()">
+        <button onclick="regaregaosite()" class="botaodevolta"></button>
+        <h1 class="nomeAPOIAPROJETO">APOIAR PROJETO</h1>
+        <div class="boxgrcode">
+          <img src="img/Grcodepiz.jpg" alt="" class="grcode">
+        </div>
+        <p style="font-size: 20px; text-align: center;margin-top:10px; font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">CHAVE PIX:6b55101a-ef13-4796-b1d1-ef045d4792c0<button onclick="copiarTexto()" class="botãodecopiar">copiar</button></p>
+        <p style="text-align: center;font-size: 22px;margin-top: 5px;font-family: Arial, Helvetica, sans-serif;">Apoie o meu trabalho🙇‍♂️!<br>Com a sua ajuda, podemos melhorar este jogo<br> cada vez mais e até criar jogos ainda melhores no futuro😉. Qualquer valor de apoio já ajuda🤗.</p>
+      </div>
+      <div id="teladeperteu" onclick="parasom()">
+        <div class="boximggameover">
+          <img src="img/imggameover.png" class="imggamerover" alt="game over">
+        </div>
+        <p id="tdprecord"></p>
+        <p id="tdpponto"></p>
+        <button onclick="regaregaosite()" class="botaodecasa"></button>
+      </div>
+      <button onclick="teladeapoiar()" id="botaoApoiar"></button>
+    </div>
+  </div>
+</body>
+<script src="js/script.js"></script>
+</html>

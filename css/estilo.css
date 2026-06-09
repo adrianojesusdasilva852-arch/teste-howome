@@ -1,0 +1,466 @@
+/*inicio do código*/
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: content-box;
+}
+body {
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*fundo do jogo*/
+.fundogame {
+    width: 100%;
+    height: 100dvh;
+    background: rgb(8, 21, 48);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.fundogame .nome {
+    text-align: center;color: white;
+    position: absolute; top:10px; font-size: 20px;font-family: Arial, Helvetica, sans-serif;
+}
+/*tela do jogo*/
+@keyframes diaNoite {
+    /* --- DIA (Dura cerca de 4 minutos) --- */
+    0%, 40% { 
+        background: rgb(135, 206, 235); /* Céu azul claro */
+    }
+    
+    /* --- PÔR DO SOL (Transição de ~1 minuto) --- */
+    50% { 
+        background: rgb(244, 158, 76); /* O seu laranja suave que ficou top */
+    }
+    55% { 
+        background: rgb(75, 0, 130);    /* Roxo do crepúsculo */
+    }
+    
+    /* --- NOITE TOTAL (Dura cerca de 3 minutos) --- */
+    60%, 90% { 
+        background: rgb(0, 0, 0);       /* Fica tudo preto */
+    }
+    
+    /* --- AMANHECER (Transição de ~1 minuto) --- */
+    95% { 
+        background: rgb(255, 182, 193); /* Rosa da alvorada */
+    }
+    100% { 
+        background: rgb(135, 206, 235); /* Volta para o azul do dia perfeitamente */
+    }
+}
+
+.game {
+    width: 40%;
+    height: 90dvh;
+    border: 5px solid black;
+    border-radius: 5px;
+    z-index: 999999;
+    animation: diaNoite 600s linear infinite; /* Seus 10 minutos aqui */
+}
+/*menu do jogo*/
+#menu {
+    position: relative;
+    width: 99%;
+    height: 99%;
+}
+.boxtitulo {
+    width: 101%;height: 40dvh;
+    display: flex;justify-content: center;align-items: center;
+}
+@keyframes pulsar {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.imgtitulo {
+    width:350px;
+    animation: pulsar 2s ease-in-out infinite;
+}
+@keyframes amait {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); color: white;}
+    100% { transform: scale(1); }
+}
+#recorde {
+    text-align: center;font-size: 20px;
+    color: rgb(255, 202, 29);
+    animation: amait 2s ease-in-out infinite;
+}
+.botaodecomecar {
+    transform: translate(-50%, -50%);position: absolute;top:70%;left:50%;
+    width: 180px;height: 100px;
+    background-image: url(..//img/Botãodecomeçar.png);background-size:contain;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: none;
+    z-index: 99999999;
+}
+.botaodecomecar:hover {
+    width: 190px;height: 110px;
+}
+/*jogo*/
+#jogo {
+    display: none;
+    position: relative;
+    align-items: center;
+    width: 100%;height: 99%;
+}
+.botaodecasa {
+    position: absolute;
+    top:5px;
+    left:5px;
+
+    width: 80px;height: 80px;
+    background: url(..//img/Botãodecasa.png) no-repeat;
+    background-size: contain;
+    border: none;
+    z-index: 99999999;
+}
+.botaodecasa:hover {
+    width: 83px;height: 83px;
+}
+.botaodereiniciar {
+    position: absolute;
+    top:90px;
+    left:5px;
+    z-index: 99999999;
+
+    width: 80px;height: 80px;
+    background-color: transparent;
+    background-image: url(..//img/Botãodereiniciar.png);
+    background-repeat: no-repeat;
+    background-size:contain;
+    border: none;
+}
+.botaodereiniciar:hover {
+    width: 83px;height: 83px;
+}
+#contador {
+    position: absolute;top:106px;right:85px;
+    font-size: 35px;
+}
+.iconrelogio {
+    position: absolute;
+    top:60px;
+    right: 5px;
+    background: url(..//img/Relogio.png) no-repeat;
+    background-size:contain;
+    z-index: 999;
+
+    width: 79px;height: 100px;
+}
+.playjogo {
+    width: 101%;
+    height: 50%;
+    overflow: hidden;
+    position: relative;
+}
+/*espinho de cima*/
+.espinhodecima {
+    width: 200%;
+    height: 105px;
+    position: absolute;
+    top: 0;
+    background: transparent url(../img/Espinhodecima.png) repeat-x;
+    animation: moverespinho 5s linear infinite;
+    background-size: auto 105px;
+}
+.espinhodecima.clonecima {
+    animation: moverespinhoclone 5s linear infinite;
+}
+/*espinho de baixo*/
+.espinhodebaixo {
+    width: 200%;
+    height: 105px;
+    position: absolute;
+    bottom: 0;
+    background: transparent url(../img/Espinhodebaixo.png) repeat-x;
+    animation: moverespinho 5s linear infinite;
+    background-size: auto 105px;
+}
+.espinhodebaixo.clonebaixo {
+    animation: moverespinhoclone 5s linear infinite;
+}
+/*animação dos espinho*/
+@keyframes moverespinho {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+@keyframes moverespinhoclone {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.jogador {
+    position: absolute;
+    left: 50%;
+    top:50%;
+    width: 60px;
+    height: 60px;
+    background: transparent url(../img/Jgoado.png) no-repeat;
+    background-size: contain;
+    transition:opacity .1s
+}
+.jogador.sumido {opacity:0;}
+.p {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9999;
+}
+@keyframes anit {
+    0%   { transform: translate(-50%, -50%) scale(1);   color: rgb(255, 172, 28); }
+    50%  { transform: translate(-50%, -50%) scale(1.1); color: rgb(255, 232, 193); }
+    100% { transform: translate(-50%, -50%) scale(1);   color: rgb(255, 172, 28); }
+}
+#mensagem {
+    display: block;
+    font-size: 18px;
+    position: absolute;top: 50%;left: 50%;
+    white-space: nowrap;
+    color: rgb(255, 172, 28);
+    animation: anit 2s ease-in-out infinite;
+}
+/*tela de perteu*/
+#teladeperteu {
+    display: block;
+    width: 100%;height: 100%;
+}
+.boximggameover {
+    width: 100%;height: 50%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+@keyframes imgtdp {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.imggamerover {
+    margin-bottom: 40px;
+    animation: imgtdp 2s ease-in-out infinite;
+}
+#teladeperteu #tdprecord,#tdpponto {
+    margin-left: 160px;
+    margin-top: 15px;
+    font-size: 25px;
+    color:rgb(255, 202, 29);
+}
+#teladeperteu .botaodecasa {
+    position: relative;
+    top:15%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    width: 120px;height: 120px;
+    background: url(..//img/Botãodecasa.png) no-repeat;
+    background-size: contain;
+    border: none;
+    z-index: 99999999;
+}
+#teladeperteu .botaodecasa:hover {
+    width: 125px;height: 125px;
+}
+/*apoiar o meu trabalho*/
+#telaApoiar {
+    display: none;
+    width: 99%;height: 99%;
+}
+.botaodevolta {
+    width:70px;height: 70px;
+    position: fixed;
+    z-index: 99999999;
+    border: none;
+    margin: 5px;
+    background-image: url(..//img/Botãodevolta.png);
+    background-repeat: no-repeat;
+    background-color: transparent;
+    background-size: contain;
+}
+.botaodevolta:hover {
+    width:75px;height: 75px;
+}
+.nomeAPOIAPROJETO {
+    margin-top: 30px;margin-bottom: 10px;
+    text-align: center;font-size: 40px;font-family: Arial, Helvetica, sans-serif;
+}
+.boxgrcode {
+    height: 300px;
+    display: flex;justify-content: center;
+}
+.grcode {
+    height: 300px;
+}
+.botãodecopiar {
+    z-index: 99999999;
+    padding: 10px;font-size: 15px;margin-left: 5px;
+}
+#botaoApoiar {
+    z-index: 99999999;
+    transform: translate(-50%, -50%);position: absolute;top:92%;left:50%;
+    width: 220px;height: 30px;
+    background-color: transparent;
+    border: none;
+    background-image: url(..//img/Botãodeapoiar.png);
+    background-size: 220px;
+    background-repeat: no-repeat;
+}
+#botaoApoiar:hover {
+    width: 225px;height: 35px;
+    background-size: 225px;
+}
+
+/* ===== RESPONSIVO ===== */
+
+/* Telas pequenas: celular (até 768px) */
+@media (max-width: 768px) {
+    /* Esconde o título h1 em telas pequenas */
+    .fundogame .nome {
+        display: none;
+    }
+
+    /* Game ocupa toda a tela */
+    .game {
+        width: 100%;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+    }
+
+    /* Título do jogo menor */
+    .imgtitulo {
+        width: 85vw;
+        max-width: 320px;
+    }
+
+    /* Botão de começar reposicionado */
+    .botaodecomecar {
+        width: 150px;
+        height: 85px;
+    }
+
+    /* Contador — fonte menor e usando vw para não sair da tela */
+    #contador {
+        font-size: 4vw;
+        top: 110px;
+        right: 70px;
+    }
+
+    /* Ícone relógio menor */
+    .iconrelogio {
+        width: 60px;
+        height: 80px;
+        top: 65px;
+        right: 5px;
+    }
+
+    /* Botão casa menor */
+    .botaodecasa {
+        width: 60px;
+        height: 60px;
+    }
+
+
+
+    /* Pontos na tela de game over centralizados */
+    #teladeperteu #tdprecord,
+    #tdpponto {
+        margin-left: 0;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    /* QR code menor */
+    .boxgrcode {
+        height: 220px;
+    }
+    .grcode {
+        height: 220px;
+    }
+
+    /* Título apoiar menor */
+    .nomeAPOIAPROJETO {
+        font-size: 28px;
+        margin-top: 50px;
+    }
+
+    /* Texto pix — quebra linha em vez de sair da tela */
+    #telaApoiar p {
+        font-size: 13px !important;
+        word-break: break-all;
+        padding: 0 10px;
+    }
+
+    /* Mensagem de instrução responsiva */
+    #mensagem {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* Espinhos maiores em telas pequenas */
+    .espinhodecima,
+    .espinhodebaixo {
+        height: 140px;
+        background-size: auto 140px;
+    }
+
+    /* Jogador maior em telas pequenas */
+    .jogador {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* Tablet pequeno / celular largo (769px até 900px) */
+@media (min-width: 769px) and (max-width: 900px) {
+    .game {
+        width: 80%;
+        height: 95dvh;
+    }
+    .espinhodecima,
+    .espinhodebaixo {
+        height: 130px;
+        background-size: auto 130px;
+    }
+    .jogador {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Tablet médio (901px até 1024px) */
+@media (min-width: 901px) and (max-width: 1024px) {
+    .game {
+        width: 70%;
+        height: 92dvh;
+    }
+    .espinhodecima,
+    .espinhodebaixo {
+        height: 115px;
+        background-size: auto 115px;
+    }
+    .jogador {
+        width: 56px;
+        height: 56px;
+    }
+    .imgtitulo {
+        width: 280px;
+    }
+}
+
+/* Desktop: mantém o h1 visível */
+@media (min-width: 769px) {
+    .fundogame .nome {
+        display: block;
+    }
+}
+/* Desativa hover em dispositivos touch (celular/tablet)
+   @media (hover: none) só aplica quando o dispositivo NÃO tem mouse */
+@media (hover: none) {
+    .botaodecomecar:hover { width: 150px; height: 85px; }
+    .botaodecasa:hover    { width: 60px;  height: 60px; }
+    .botaodevolta:hover   { width: 70px;  height: 70px; }
+    #botaoApoiar:hover    { width: 220px; height: 30px; background-size: 220px; }
+    #teladeperteu .botaodecasa:hover { width: 120px; height: 120px; }
+}
